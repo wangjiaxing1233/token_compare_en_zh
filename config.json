@@ -1,0 +1,29 @@
+{
+  "seed": 20261202,
+  "repeats": 3,
+  "system_prompt": {"en": "You are a programming assistant. Answer in English.", "zh": "You are a programming assistant. Answer in Chinese."},
+  "conditions": {"C1": {"prompt": "en", "answer": "en"}, "C2": {"prompt": "zh", "answer": "zh"},
+                 "C3": {"prompt": "zh", "answer": "en"}, "C4": {"prompt": "en", "answer": "zh"}},
+  "models": {
+    "M1": {"provider": "anthropic", "model_id": "claude-sonnet-5-5", "api_key_env": "ANTHROPIC_API_KEY",
+           "url": "https://api.anthropic.com/v1/messages", "region": "default", "max_output_tokens": 16384,
+           "reasoning_setting": "thinking.type=between_tools, output_config.effort=high (lowest thinking setting; no up-front thinking)",
+           "extra_body": {"thinking": {"type": "between_tools"}, "output_config": {"effort": "high"}},
+           "usage_mapping": "input = input_tokens + cache_creation_input_tokens + cache_read_input_tokens; cached = cache_read_input_tokens; output_billed = output_tokens (thinking is billed as output); reasoning = any thinking/reasoning count found in usage, else null"},
+    "M2": {"provider": "openai_responses", "model_id": "gpt-6-sol", "api_key_env": "OPENAI_API_KEY",
+           "url": "https://api.openai.com/v1/responses", "region": "default", "max_output_tokens": 16384,
+           "reasoning_setting": "reasoning.effort=none",
+           "extra_body": {"reasoning": {"effort": "none"}},
+           "usage_mapping": "input = input_tokens (includes cached); cached = input_tokens_details.cached_tokens; output_billed = output_tokens (includes reasoning); reasoning = output_tokens_details.reasoning_tokens"},
+    "M3": {"provider": "gemini", "model_id": "gemini-4-carbon", "api_key_env": "GEMINI_API_KEY",
+           "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent", "region": "default", "max_output_tokens": 32768,
+           "reasoning_setting": "thinkingConfig.thinkingLevel=low (lowest level; thinking cannot be turned off)",
+           "extra_generation_config": {"thinkingConfig": {"thinkingLevel": "low"}},
+           "usage_mapping": "input = promptTokenCount (includes cached); cached = cachedContentTokenCount; reasoning = thoughtsTokenCount; output_billed = candidatesTokenCount + thoughtsTokenCount (thoughts are reported separately from candidates)"},
+    "M4": {"provider": "openai_chat", "model_id": "qwen4-max", "api_key_env": "DASHSCOPE_API_KEY",
+           "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions", "region": "international (Singapore)", "max_output_tokens": 16384,
+           "reasoning_setting": "enable_thinking=false",
+           "extra_body": {"enable_thinking": false},
+           "usage_mapping": "input = prompt_tokens (includes cached); cached = prompt_tokens_details.cached_tokens; output_billed = completion_tokens (includes reasoning); reasoning = completion_tokens_details.reasoning_tokens"}
+  }
+}

@@ -1,0 +1,6 @@
+results/*.jsonl
+__pycache__/
+.env
+results/*.csv
+results/*.md
+.DS_Store
